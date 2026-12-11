@@ -20,26 +20,16 @@ if [ -d "${HOME}/Library/Python" ]; then
   export PATH="${HOME}/Library/Python/${PYTHON_VERSION}/bin:${PATH}"
 fi
 
+# emacs keymap explicitly, otherwise zsh picks vi mode because EDITOR=nvim
+bindkey -e
+
 bindkey '^[[1;3D' backward-word
 bindkey '^[[1;3C' forward-word
 
 # edit commands in neovim
-bindkey -v # for vi keybindings
-export KEYTIMEOUT=1
 autoload edit-command-line
 zle -N edit-command-line
-bindkey -M vicmd v edit-command-line
-
-export VI_MODE_SET_CURSOR=true
-
-function zle-keymap-select {
-  if [[ $KEYMAP == vicmd ]]; then
-    echo -ne '\e[2 q' # block cursor
-  else
-    echo -ne '\e[6 q' # beam cursor
-  fi
-}
-zle -N zle-keymap-select
+bindkey '^X^E' edit-command-line
 
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=500000
@@ -81,3 +71,6 @@ source ~/.zsh_kubectl_completion
 # Created by `pipx` on 2025-09-11 13:26:54
 export PATH="$PATH:/Users/thomas.lagies/.local/bin"
 export PATH="$HOME/Library/TinyTeX/bin/universal-darwin:$PATH"
+export AWS_PROFILE=teg-cloud
+export AWS_PROFILE=teg-cloud
+source /Users/thomas.lagies/.safe-chain/scripts/init-posix.sh # Safe-chain Zsh initialization script

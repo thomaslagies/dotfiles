@@ -33,6 +33,7 @@ alias tf=terraform
 alias tfa='terraform apply --auto-approve'
 alias tfd='terraform destroy --auto-approve'
 alias gcb='git checkout $(git branch -a | grep -v "\->" | sed "s/^..//; s#remotes/[^/]*/##" | sort -u | fzf)'
+alias st='export GITHUB_TOKEN=$(sed -n "s/.*_authToken=//p" $HOME/.npmrc | head -1)'
 
 function cbox () {
 # launch claude with the current dir as volume mount

@@ -8,6 +8,10 @@
       "rev": "8ad154ce7ac82563c5aea39878b0b401d9eaf59e",
       "src": "https://github.com/emrearmagan/atlas.nvim"
     },
+    "backend-kitty": {
+      "rev": "163ad6d0ad92716935239bd153f2f4211e811f43",
+      "src": "https://github.com/smart-splits-nvim/backend-kitty"
+    },
     "claude-code.nvim": {
       "rev": "55c0cb59828fbc3bec744288286a46f5d5750b83",
       "src": "https://github.com/greggh/claude-code.nvim"
@@ -27,6 +31,10 @@
     "copilot.vim": {
       "rev": "a12fd5672110c8aa7e3c8419e28c96943ca179be",
       "src": "https://github.com/github/copilot.vim"
+    },
+    "diffview.nvim": {
+      "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
+      "src": "https://github.com/sindrets/diffview.nvim"
     },
     "gitsigns.nvim": {
       "rev": "2038c666bd9d8a0b7349a0b6ee00dc83104b9ecf",
@@ -102,7 +110,8 @@
     },
     "smart-splits.nvim": {
       "rev": "ec76708f1617ef9e2ac353357fe52d2c997a0f06",
-      "src": "https://github.com/mrjones2014/smart-splits.nvim"
+      "src": "https://github.com/mrjones2014/smart-splits.nvim",
+      "version": "3.0.0 - 4.0.0"
     },
     "smear-cursor.nvim": {
       "rev": "9e9378d6ee34bb3782e0e8c63d9ec8ca618b479b",

@@ -1,7 +1,89 @@
 #! /usr/bin/env bun
 
+const { execFileSync } = require("child_process")
 const forti = require("/Applications/FortiClient.app/Contents/Resources/app.asar.unpacked/assets/js/guimessenger_jyp.node")
 const payload = { connection_name: "SEAL IPSec VPN", connection_type: "ipsec" }
+
+const BROWSERS = ["Google Chrome", "Brave Browser", "Safari"]
+// Firefox has no AppleScript tab/URL access: match window title instead (fixed part, without the ID)
+const FIREFOX_TITLE = "http://localhost:58672"
+
+const startScript = `
+if application "FortiClient" is running then return
+tell application "FortiClient" to activate
+tell application "System Events" to tell process "FortiClient"
+  repeat 50 times
+    if exists window 1 then exit repeat
+    delay 0.2
+  end repeat
+end tell
+`
+
+const minimizeScript = `
+tell application "System Events"
+  if exists process "FortiClient" then
+    repeat with w in windows of process "FortiClient"
+      set value of attribute "AXMinimized" of w to true
+    end repeat
+  end if
+end tell
+`
+
+function osascript(script) {
+  return execFileSync("osascript", ["-e", script], { stdio: "pipe" }).toString().trim()
+}
+
+function minimizeGui() {
+  try {
+    osascript(minimizeScript)
+  } catch (err) {
+    process.stderr.write(`minimizing FortiClient failed: ${err.stderr}\n`)
+  }
+}
+
+function ensureGui() {
+  osascript(startScript)
+  minimizeGui()
+}
+
+function closeFirefoxTab() {
+  try {
+    if (osascript(`application "Firefox" is running`) !== "true") return
+    osascript(`
+tell application "System Events" to tell process "firefox"
+  repeat with w in windows
+    if name of w contains "${FIREFOX_TITLE}" then
+      perform action "AXRaise" of w
+      set frontmost to true
+      delay 0.3
+      keystroke "w" using command down
+    end if
+  end repeat
+end tell
+`)
+  } catch (err) {
+    process.stderr.write(`closing tab in Firefox failed: ${err.stderr}\n`)
+  }
+}
+
+function closeAuthTabs() {
+  for (const browser of BROWSERS) {
+    try {
+      // separate check: compiling a "tell" block
+      if (osascript(`application "${browser}" is running`) !== "true") continue
+      osascript(`
+tell application "${browser}"
+  repeat with w in windows
+    close (every tab of w whose URL contains "localhost:58")
+  end repeat
+end tell
+`)
+    } catch (err) {
+      process.stderr.write(`closing tab in ${browser} failed: ${err.stderr}\n`)
+    }
+  }
+  closeFirefoxTab()
+}
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve,ms))
@@ -33,6 +115,7 @@ if (arg === "ls") {
 
 
 if (arg === "on") {
+  ensureGui();
   const res = forti.ConnectTunnel(JSON.stringify(payload));
   process.stdout.write(res + "\n");
   if (res !== '["1"]') {
@@ -47,11 +130,14 @@ if (arg === "on") {
       break;
     }
   }
+  closeAuthTabs();
+  minimizeGui();
   process.exitCode = 0;
   process.exit();
 }
 
 if (arg === "off") {
+  ensureGui();
   const res = forti.DisconnectTunnel(JSON.stringify(payload));
   process.stdout.write(res + "\n")
   if (res !== '["1"]') {
@@ -66,10 +152,9 @@ if (arg === "off") {
       break;
     }
   }
+  minimizeGui();
   process.exitCode = 0;
   process.exit();
 }
 
 process.stdout.write("vpn ls|state|on|off\n")
-
-

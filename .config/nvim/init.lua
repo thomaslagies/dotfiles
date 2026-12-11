@@ -115,8 +115,11 @@ vim.keymap.set('n', '<leader>sw', SwapWithNextWindow, { desc = 'Swap buffers bet
 
 -- Window navigation that crosses seamlessly into kitty splits at the edge
 -- (pairs with the cmd+hjkl kitty.conf mappings).
-vim.pack.add { 'https://github.com/mrjones2014/smart-splits.nvim' }
-require('smart-splits').setup { multiplexer_integration = 'kitty' }
+vim.pack.add {
+	{ src = 'https://github.com/mrjones2014/smart-splits.nvim', version = vim.version.range('3') },
+	'https://github.com/smart-splits-nvim/backend-kitty',
+}
+require('smart-splits').setup { mux = { backend = 'smart-splits-backend-kitty' } }
 vim.keymap.set('n', '<D-h>', require('smart-splits').move_cursor_left, { desc = 'Go to left window' })
 vim.keymap.set('n', '<D-j>', require('smart-splits').move_cursor_down, { desc = 'Go to below window' })
 vim.keymap.set('n', '<D-k>', require('smart-splits').move_cursor_up, { desc = 'Go to above window' })
@@ -191,6 +194,37 @@ require('telescope').setup({
 	},
 })
 require('telescope').load_extension('ui-select')
+
+vim.pack.add { 'https://github.com/sindrets/diffview.nvim' }
+require('diffview').setup {
+	keymaps = {
+		view = { { 'n', 'q', '<cmd>DiffviewClose<CR>' } },
+		file_panel = { { 'n', 'q', '<cmd>DiffviewClose<CR>' } },
+		file_history_panel = { { 'n', 'q', '<cmd>DiffviewClose<CR>' } },
+	},
+}
+vim.keymap.set('n', '<leader>gh', '<cmd>DiffviewFileHistory %<CR>', { desc = 'File history' })
+vim.keymap.set('v', '<leader>gh', ":'<,'>DiffviewFileHistory<CR>", { desc = 'Line-range history' })
+vim.keymap.set('n', '<leader>gq', '<cmd>DiffviewClose<CR>', { desc = 'Close diffview' })
+
+-- Pick commits for diffview: <Tab> to mark two -> older..newer; one -> that commit vs working tree
+vim.keymap.set('n', '<leader>gd', function()
+	local actions = require('telescope.actions')
+	local state = require('telescope.actions.state')
+	telescope.git_commits {
+		attach_mappings = function(bufnr)
+			actions.select_default:replace(function()
+				local sel = state.get_current_picker(bufnr):get_multi_selection()
+				if #sel == 0 then sel = { state.get_selected_entry() } end
+				actions.close(bufnr)
+				table.sort(sel, function(a, b) return a.index > b.index end) -- list is newest first
+				local range = #sel == 1 and sel[1].value or (sel[1].value .. '..' .. sel[#sel].value)
+				vim.cmd('DiffviewOpen ' .. range)
+			end)
+			return true
+		end,
+	}
+end, { desc = 'Diffview: pick commits' })
 
 -- Treesitter: highlighting + injections (e.g. bash inside `run:`/`script:` blocks in yaml)
 vim.pack.add { 'https://github.com/nvim-treesitter/nvim-treesitter' }
@@ -449,3 +483,9 @@ require('smear_cursor').setup({
 })
 
 vim.keymap.set('n', '<leader>sc', require('smear_cursor').toggle, { desc = 'Toggle smear cursor' })
+
+-- zsh edit-command-line buffers: :q saves, so the edited command lands back in the shell
+vim.api.nvim_create_autocmd('BufRead', {
+	pattern = 'zsh*',
+	callback = function() vim.cmd('cnoreabbrev <buffer> q wq') end,
+})
