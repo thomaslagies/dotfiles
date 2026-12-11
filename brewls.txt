@@ -1,0 +1,102 @@
+brew ls
+==> Formulae
+abseil				graphviz			libssh2				pcre
+act				grep				libtasn1			pcre2
+ada-url				gsettings-desktop-schemas	libthai				pidof
+aerospace-scratchpad		gtk+3				libtiff				pinentry
+aom				gts				libtool				pinentry-mac
+argo				hadolint			libunistring			pipx
+argocd				harfbuzz			libusb				pixman
+at-spi2-core			hashcat				libuv				pkgconf
+aws-c-auth			hdrhistogram_c			libvmaf				prettier
+aws-c-cal			helm				libx11				putty
+aws-c-common			helmfile			libxau				python@3.10
+aws-c-compression		heroku				libxcb				python@3.12
+aws-c-event-stream		hicolor-icon-theme		libxdmcp			python@3.13
+aws-c-http			highway				libxext				python@3.14
+aws-c-io			icu4c@76			libxfixes			python@3.15
+aws-c-mqtt			icu4c@78			libxi				qemu
+aws-c-s3			icu4c@79			libxml2				qrencode
+aws-c-sdkutils			imagemagick			libxmlsec1			ranger
+aws-checksums			imath				libxmu				readline
+awscli				jasper				libxrender			ripgrep
+azure-cli			jbig2dec			libxt				ruby
+bash-language-server		jemalloc			libxtst				rustup
+bat				jira-cli			libyaml				rustup-init
+bat-extras			jnv				lima				s2n
+bpytop				jpeg-turbo			little-cms2			sd
+brotli				jpeg-xl				llhttp				shellcheck
+bsdiff				jq				lnav				shellclear
+bun				jqp				lolcat				showkey
+c-ares				json-c				lpeg				simdjson
+ca-certificates			k9s				lua				simdutf
+cairo				kubectx				lua-language-server		sl
+capstone			kubernetes-cli			luajit				sleepwatcher
+cliclick			lazydocker			luv				snappy
+cloc				lazygit				lz4				sqlite
+colordiff			ldns				lzo				starship
+coreutils			leptonica			m4				terraform
+dav1d				libarchive			maven				tesseract
+dbus				libassuan			md5sha1sum			the_silver_searcher
+docker				libavif				merve				timer
+docker-buildx			libb2				minizip				tmux
+docker-compose			libcbor				mkcert				tree
+dos2unix			libdatrie			moreutils			tree-sitter
+dtc				libde265			mpdecimal			tree-sitter-cli
+duf				libdeflate			nbytes				trufflehog
+eksctl				libepoxy			ncurses				tz
+eza				libevent			neovim				unibilium
+fd				libffi				netpbm				ut
+fmt				libfido2			nettle				utf8proc
+fontconfig			libgcrypt			nmap				uvwasi
+freetype			libgit2				node				vde
+fribidi				libgpg-error			npth				vi-mongo
+fzf				libheif				nushell				viu
+fzy				libice				nvm				watch
+gd				libidn				oath-toolkit			webp
+gdbm				libidn2				oniguruma			wget
+gdk-pixbuf			libksba				openexr				x265
+gettext				liblinear			openjdk				xclip
+gh				liblqr				openjpeg			xorgproto
+ghostscript			libnghttp2			openjph				xplr
+giflib				libnghttp3			openshift-cli			xxhash
+git				libngtcp2			openssh				xz
+git-delta			libomp				openssl@1.1			yaml-language-server
+glib				libpng				openssl@3			yj
+gmp				libpsl				openssl@4			yq
+gnu-getopt			libpthread-stubs		osx-cpu-temp			z
+gnu-sed				librsvg				p11-kit				zbar
+gnupg				libslirp			pandoc				zoxide
+gnutls				libsm				pango				zstd
+go				libsodium			pass
+graphite2			libssh				pass-otp
+
+==> Casks
+aerospace				font-hack-nerd-font			font-terminess-ttf-nerd-font
+alacritty				font-hasklug-nerd-font			font-tinos-nerd-font
+amethyst				font-heavy-data-nerd-font		font-ubuntu-mono-nerd-font
+batfi					font-hurmit-nerd-font			font-ubuntu-nerd-font
+bruno					font-im-writing-nerd-font		font-victor-mono-nerd-font
+caffeine				font-inconsolata-go-nerd-font		foxitreader
+drawio					font-inconsolata-lgc-nerd-font		ghostty
+font-3270-nerd-font			font-inconsolata-nerd-font		gimp
+font-agave-nerd-font			font-iosevka-nerd-font			github
+font-anonymice-nerd-font		font-jetbrains-mono-nerd-font		google-chrome
+font-arimo-nerd-font			font-lekton-nerd-font			iterm2
+font-aurulent-sans-mono-nerd-font	font-liberation-nerd-font		karabiner-elements
+font-bigblue-terminal-nerd-font		font-m+-nerd-font			keepassxc
+font-bitstream-vera-sans-mono-nerd-font	font-meslo-lg-nerd-font			keepingyouawake
+font-blex-mono-nerd-font		font-monofur-nerd-font			kitty
+font-caskaydia-cove-nerd-font		font-monoid-nerd-font			microsoft-remote-desktop
+font-code-new-roman-nerd-font		font-mononoki-nerd-font			obsidian
+font-cousine-nerd-font			font-mplus-nerd-font			raycast
+font-daddy-time-mono-nerd-font		font-noto-nerd-font			remote-desktop-manager
+font-dejavu-sans-mono-nerd-font		font-open-dyslexic-nerd-font		sbx
+font-droid-sans-mono-nerd-font		font-opendyslexic-nerd-font		spotify
+font-fantasque-sans-mono-nerd-font	font-overpass-nerd-font			via
+font-fira-code-nerd-font		font-profont-nerd-font			vlc
+font-fira-mono-nerd-font		font-proggy-clean-tt-nerd-font		wezterm@nightly
+font-georgia				font-roboto-mono-nerd-font		xquartz
+font-go-mono-nerd-font			font-sauce-code-pro-nerd-font		yed
+font-gohufont-nerd-font			font-shure-tech-mono-nerd-font
+font-hack				font-space-mono-nerd-font
